@@ -30,11 +30,6 @@ final class FloatingPanel: NSPanel {
     override var canBecomeKey: Bool { false }
 }
 
-/// NSHostingView that accepts the first click even when the app isn't active.
-final class FirstMouseHostingView<Content: View>: NSHostingView<Content> {
-    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
-}
-
 struct HUDBackground: ViewModifier {
     var cornerRadius: CGFloat
 
