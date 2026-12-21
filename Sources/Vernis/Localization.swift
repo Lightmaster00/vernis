@@ -63,6 +63,17 @@ enum S {
     static var palettes: String { tr("Palettes", "Palettes", "Paletas", "Paletten", "パレット") }
     static var zoomOut: String { tr("Zoom Out", "Dézoomer", "Alejar", "Verkleinern", "縮小") }
     static var zoomIn: String { tr("Zoom In", "Zoomer", "Acercar", "Vergrößern", "拡大") }
+    static var exportStoreSizes: String { tr("Export All App Store Sizes…", "Exporter toutes les tailles App Store…", "Exportar todos los tamaños de App Store…", "Alle App-Store-Größen exportieren …", "App Store の全サイズで書き出す…") }
+    static var exportStoreSizesHelp: String { tr("One PNG per size App Store Connect asks for (iPhone, iPad or Mac, after the design's shape), without transparency.", "Un PNG par taille demandée par App Store Connect (iPhone, iPad ou Mac, selon la forme du design), sans transparence.", "Un PNG por tamaño que pide App Store Connect (iPhone, iPad o Mac, según la forma), sin transparencia.", "Ein PNG pro von App Store Connect verlangter Größe (iPhone, iPad oder Mac, je nach Form), ohne Transparenz.", "App Store Connect が求める各サイズの PNG（形に応じて iPhone・iPad・Mac）を透明なしで書き出します。") }
+    static var exportHere: String { tr("Export Here", "Exporter ici", "Exportar aquí", "Hier exportieren", "ここに書き出す") }
+    static func storeSizesMessage(_ sizes: String) -> String { tr("Sizes: \(sizes)", "Tailles : \(sizes)", "Tamaños: \(sizes)", "Größen: \(sizes)", "サイズ：\(sizes)") }
+    static func storeSizesFailed(_ n: Int) -> String { tr("\(n) size(s) could not be exported", "\(n) taille(s) n'ont pas pu être exportée(s)", "No se pudieron exportar \(n) tamaño(s)", "\(n) Größe(n) konnten nicht exportiert werden", "\(n) サイズを書き出せませんでした") }
+    static var alignLeft: String { tr("Align left", "Aligner à gauche", "Alinear a la izquierda", "Links ausrichten", "左揃え") }
+    static var alignCenterX: String { tr("Center horizontally", "Centrer horizontalement", "Centrar horizontalmente", "Horizontal zentrieren", "左右中央") }
+    static var alignRight: String { tr("Align right", "Aligner à droite", "Alinear a la derecha", "Rechts ausrichten", "右揃え") }
+    static var alignTop: String { tr("Align top", "Aligner en haut", "Alinear arriba", "Oben ausrichten", "上揃え") }
+    static var alignCenterY: String { tr("Center vertically", "Centrer verticalement", "Centrar verticalmente", "Vertikal zentrieren", "上下中央") }
+    static var alignBottom: String { tr("Align bottom", "Aligner en bas", "Alinear abajo", "Unten ausrichten", "下揃え") }
     static var export: String { tr("Export", "Exporter", "Exportar", "Exportieren", "書き出す") }
     static var exportPNG: String { tr("Export as PNG…", "Exporter en PNG…", "Exportar como PNG…", "Als PNG exportieren …", "PNG で書き出す…") }
     static var exportJPEG: String { tr("Export as JPEG…", "Exporter en JPEG…", "Exportar como JPEG…", "Als JPEG exportieren …", "JPEG で書き出す…") }

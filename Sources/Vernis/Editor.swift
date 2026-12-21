@@ -13,7 +13,8 @@ final class EditorState: ObservableObject {
     @Published var zoom: CGFloat = 1
     @Published var showTemplates = false
     @Published var busy: String?
-    @Published var guides: (vertical: Bool, horizontal: Bool) = (false, false)
+    /// Magnetic guides shown while a layer moves, in canvas points.
+    @Published var guides: (x: [CGFloat], y: [CGFloat]) = ([], [])
     var lastUndoKey: String?
     var lastUndoTime = Date.distantPast
 }
@@ -99,6 +100,8 @@ struct EditorView: View {
                 Button(S.exportPNG) { Exporter.export(document.canvas, format: .png, suggestedName: fileName + ".png") }
                     .keyboardShortcut("e", modifiers: [.command, .shift])
                 Button(S.exportJPEG) { Exporter.export(document.canvas, format: .jpeg, suggestedName: fileName + ".jpg") }
+                Button(S.exportStoreSizes) { StoreSizes.exportAll(document.canvas, baseName: fileName) }
+                    .help(S.exportStoreSizesHelp)
                 Divider()
                 Button(S.copyImage) { Exporter.copyToPasteboard(document.canvas) }
                     .keyboardShortcut("c", modifiers: [.command, .shift])
@@ -289,11 +292,14 @@ struct CanvasArea: View {
 
     @ViewBuilder private func guides(size: CGSize) -> some View {
         if dragStart != nil {
-            if state.guides.vertical {
-                Rectangle().fill(Color.pink).frame(width: 1, height: size.height).offset(x: size.width / 2)
+            let scale = size.width / max(1, canvas.width)
+            ForEach(state.guides.x, id: \.self) { x in
+                Rectangle().fill(Color.pink).frame(width: 1, height: size.height).offset(x: x * scale)
+                    .allowsHitTesting(false)
             }
-            if state.guides.horizontal {
-                Rectangle().fill(Color.pink).frame(width: size.width, height: 1).offset(y: size.height / 2)
+            ForEach(state.guides.y, id: \.self) { y in
+                Rectangle().fill(Color.pink).frame(width: size.width, height: 1).offset(y: y * scale)
+                    .allowsHitTesting(false)
             }
         }
     }
@@ -361,14 +367,21 @@ struct CanvasArea: View {
                 }
                 guard let start = dragStart, let i = canvas.index(of: start.id) else { return }
                 let moved = start.frame.offsetBy(dx: value.translation.width / scale, dy: value.translation.height / scale)
-                let snapped = Geometry.snap(moved, in: canvas.size, tolerance: 6 / scale)
-                state.guides = (snapped.vertical, snapped.horizontal)
-                document.canvas.layers[i].frame = snapped.0
+                // ⌘ while dragging: no magnet.
+                if NSEvent.modifierFlags.contains(.command) {
+                    state.guides = ([], [])
+                    document.canvas.layers[i].frame = moved
+                } else {
+                    let others = canvas.layers.filter { $0.id != start.id && !$0.hidden }.map(\.frame)
+                    let snapped = Snapping.snap(moved, canvas: canvas.size, others: others, tolerance: 6 / scale)
+                    state.guides = (snapped.xGuides, snapped.yGuides)
+                    document.canvas.layers[i].frame = snapped.frame
+                }
             }
             .onEnded { _ in
                 if let start = dragStart { commit(start.canvas) }
                 dragStart = nil
-                state.guides = (false, false)
+                state.guides = ([], [])
             }
     }
 
