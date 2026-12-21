@@ -78,6 +78,19 @@ struct InspectorView: View {
                 number("W", bind(id, \.frame.size.width, "w"))
                 number("H", bind(id, \.frame.size.height, "h"))
             }
+            HStack(spacing: 4) {
+                ForEach(Snapping.Alignment.allCases) { alignment in
+                    Button {
+                        edit("align") { c in
+                            if let i = c.index(of: id) { c.layers[i].frame = Snapping.align(c.layers[i].frame, alignment, canvas: c.size) }
+                        }
+                    } label: { Image(systemName: alignment.symbol).frame(maxWidth: .infinity) }
+                    .help(alignment.title)
+                    .accessibilityLabel(alignment.title)
+                }
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
             slider(S.rotation, bind(id, \.rotation, "rotation"), -180...180, unit: "°")
             slider(S.opacity, bind(id, \.opacity, "opacity"), 0...1, percent: true)
             if !layer.isText {
