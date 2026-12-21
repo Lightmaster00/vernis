@@ -5,12 +5,12 @@ final class SnappingAndSizesTests: XCTestCase {
     let canvas = CGSize(width: 1000, height: 800)
 
     func testSticksToAnotherLayersEdgeAndShowsTheGuide() {
-        let other = CGRect(x: 600, y: 100, width: 200, height: 100)
+        let other = CGRect(x: 600, y: 100, width: 150, height: 100)
         // Left edge 4 pt right of the other's left edge.
-        let r = Snapping.snap(CGRect(x: 604, y: 400, width: 100, height: 50), canvas: canvas, others: [other], tolerance: 6)
+        let r = Snapping.snap(CGRect(x: 604, y: 420, width: 100, height: 50), canvas: canvas, others: [other], tolerance: 6)
         XCTAssertEqual(r.frame.minX, 600)
         XCTAssertEqual(r.xGuides, [600])
-        XCTAssertEqual(r.frame.minY, 400, "nothing close vertically")
+        XCTAssertEqual(r.frame.minY, 420, "nothing close vertically")
         XCTAssertEqual(r.yGuides, [])
     }
 
